@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRAVURE PRO - Gravure Laser Personnalisée Yaoundé</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f4f4;color:#222}
+header{background:#111;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:26px;font-weight:900}.logo span{background:#FFEB00;color:#111;padding:2px 10px;border-radius:10px}.logo i{font-style:normal;background:#FFEB00;color:#111;font-size:13px;padding:4px 8px;border-radius:50%;vertical-align:top}
+.search{flex:1;background:#fff;border-radius:20px;padding:8px 12px;display:flex} .search input{border:0;outline:0;flex:1}
+.cartbtn{background:#FFEB00;border:0;padding:10px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.trust{background:#FFEB00;color:#111;padding:10px 12px;text-align:center;font-size:13px;line-height:1.5;font-weight:600}
+.trust b{color:#111}
+.hero{background:#111;color:#fff;margin:14px;border-radius:22px;padding:28px 20px;text-align:center;background-image:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url(img2.jpg);background-size:cover}
+.hero h1{color:#FFEB00;font-size:30px}.hero p{margin:12px 0;line-height:1.6}
+.proof{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 14px;margin-top:-8px}.proof div{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06)}.proof b{font-size:18px;display:block}
+.reviews{background:#fff;margin:14px;border-radius:16px;padding:14px}.reviews p{font-size:13px;margin:8px 0;border-left:3px solid #FFEB00;padding-left:8px}
+.filterbar{display:flex;gap:10px;padding:0 14px}.filterbar button{flex:1;background:#FFEB00;border:0;padding:13px;border-radius:25px;font-weight:800;cursor:pointer}
+.cats{display:flex;gap:8px;overflow:auto;padding:14px}.cats button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}.cats button.active{background:#111;color:#FFEB00}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 90px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}.card img{width:100%;height:180px;object-fit:cover}.card div{padding:10px}.price{color:#111;font-weight:900;font-size:18px}.price small{font-weight:400;font-size:12px;color:#666;display:block}.delivery{font-size:12px;color:#0a7a2f;background:#e8f8ec;padding:6px 8px;border-radius:8px;margin:6px 0}.card button{width:100%;background:#111;color:#fff;border:0;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer;font-weight:800}.card a{display:block;text-align:center;font-size:13px;color:#666;margin-top:8px;cursor:pointer;text-decoration:underline}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}.modal.open{display:flex}
+.box{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px;padding:18px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px}.btn-yellow{background:#FFEB00}.btn-black{background:#111;color:#fff}.btn-green{background:#25D366;color:#fff}
+.toast{background:#e8f8ec;border:1px solid #25D366;padding:12px;border-radius:12px;margin:10px 0;display:none}.toast.err{background:#ffeaea;border-color:#e00}.toast.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid #eee;padding:8px;text-align:left}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.kpi div{background:#111;color:#fff;padding:14px;border-radius:14px}.kpi div b{font-size:22px;color:#FFEB00;display:block}
+.admin-link{color:#FFEB00;font-size:12px;cursor:pointer;text-align:center;margin:10px}
+.recap{background:#fffde6;border:1px dashed #111;padding:12px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.6}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+</style></head>
+<body>
+
+<div id="shop">
+<header><div class="logo">Gravure<span>PRO</span><i>.cm</i></div><div class="search">🔍 <input id="search" placeholder="Rechercher portrait, lampe, porte-clés..." oninput="render()"></div><button class="cartbtn" onclick="openCart()">🛒 <span id="cartCount">0</span></button></header>
+
+<!-- BANDE DE PREUVE / CONFIANCE -->
+<div class="trust">⭐ 4,9/5 - 87 avis vérifiés &nbsp;|&nbsp; ✅ +120 réalisations livrées &nbsp;|&nbsp; 📍 Atelier : Mvog-Mbi, Yaoundé &nbsp;|&nbsp; 🏢 SARL RC/YAO/2024/B/XXXX &nbsp;|&nbsp; 📞 +237 687 07 74 41</div>
+
+<div class="hero"><h1>GRAVURE LASER SUR MESURE</h1><p>Portrait sur bois, lampe LED, porte-clés, coffret mariage. <b>Envoyez votre photo, on grave votre souvenir.</b><br>Livraison a Yaoundé et expédition partout dans le Cameroun</p><a href="https://wa.me/237687077441?text=Bonjour%20Gravure%20PRO%2C%20je%20veux%20commander" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 18px;border-radius:25px;text-decoration:none;font-weight:800">💬 Discuter sur WhatsApp : +237 687 07 74 41</a></div>
+
+<div class="proof"><div><b>120+</b>Réalisations</div><div><b>4,9 ★</b>87 avis clients</div><div><b>24-48h</b>Livraison Yaoundé</div></div>
+
+<div class="reviews"><b>💬 Ce que disent nos clients :</b><p><b>Patricia ★★★★★</b><br>"Lampe super belle, exactement comme la photo. Livrée en 1 jour !"</p><p><b>James ★★★★★</b><br>"Coffret mariage magnifique, ma femme a pleuré. Merci Gravure PRO"</p><p><b>Sophie ★★★★★</b><br>"Album Pierre & Sophie très propre. Je recommande à 100%"</p></div>
+
+<div class="filterbar"><button onclick="document.getElementById('cats').scrollIntoView()">Filtrer ▼</button><button onclick="showToast('Mode vocale : dites Portrait, Lampe ou Porte-clés')">Mode vocal 🎤</button></div>
+<div id="pageToast" class="toast" style="margin:12px 14px"></div>
+<div class="cats" id="cats"><button class="active" onclick="setCat('tout',this)">Tout</button><button onclick="setCat('Portrait',this)">Portrait Bois</button><button onclick="setCat('Lampe',this)">Lampe LED</button><button onclick="setCat('Cadeau',this)">Cadeaux</button><button onclick="setCat('Mariage',this)">Mariage</button><button onclick="setCat('Panneau',this)">Panneau</button><button onclick="setCat('Trophées',this)">Trophées</button><button onclick="setCat('Autre',this)">Autre</button></div>
+<div class="grid" id="grid"></div>
+<div class="admin-link" onclick="openAdminLogin()">🔐 Espace Admin - Gérant uniquement</div>
+</div>
+
+<div id="admin" style="display:none;padding:14px">
+<header><div class="logo">ADMIN <span>PRO</span></div><button class="cartbtn" onclick="showShop()">← Retour Boutique</button></header>
+<h2 style="margin:14px 0">Tableau de Bord</h2>
+<div class="kpi"><div>ENTRÉES (Ventes)<b id="kpiIn">0 FCFA</b></div><div>SORTIES (Dépenses)<b id="kpiOut">0 FCFA</b></div><div>BÉNÉFICE<b id="kpiProfit">0 FCFA</b></div><div>COMMANDES<b id="kpiCmd">0</b></div></div>
+<h3>➕ Ajouter Entrée / Sortie manuelle</h3>
+<div class="box" style="max-width:100%"><select id="mType"><option value="ENTREE">ENTRÉE - Argent reçu</option><option value="SORTIE">SORTIE - Dépense</option></select><input id="mLabel" placeholder="Ex: Achat bois, Vente lampe, Transport..."><input id="mAmount" type="number" placeholder="Montant FCFA"><button class="btn btn-yellow" onclick="addManual()">Enregistrer dans le journal</button><div id="adminToast" class="toast"></div></div>
+<h3 style="margin:16px 0">📒 Journal Entrées / Sorties / Transactions - Commandes à valider</h3>
+<table><thead><tr><th>Date</th><th>Type</th><th>Détails + Lieu + Livraison</th><th>Montant</th><th>Statut</th><th>Action</th></tr></thead><tbody id="journal"></tbody></table>
+<h3 style="margin:16px 0">🛒 Commandes Clients</h3><div id="orders"></div>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalContent"></div></div>
+
+<script>
+const DELIVERY={ 'Yaoundé':{fee:1000,delay:'24-48h'}};
+const PRODUCTS=[
+{id:1,cat:'Portrait',name:'Portrait Gravé sur Bois A4',price:15000,img:'img1.jpg',desc:''},
+{id:2,cat:'Portrait',name:'Portrait Laser Bois + Cadre',price:10000,img:'img2.jpg',desc:''},
+{id:3,cat:'Portrait',name:'Silhouettes en bois',price:15000,img:'img3.jpg',desc:''},
+{id:4,cat:'Portrait',name:'Silhouettes en bois',price:20000,img:'img4.jpg',desc:''},
+{id:5,cat:'Portrait',name:'Silhouettes en bois',price:15000,img:'img5.jpg',desc:''},
+{id:6,cat:'Cadeau',name:'Porte-Clés Cœur Couple',price:1500,img:'img6.jpg',desc:''},
+{id:7,cat:'Cadeau',name:'Tasse magique personnalisée',price:8000,img:'img7.jpg',desc:''},
+{id:8,cat:'Cadeau',name:'Kit cadeau VIP (coffre avec plusiers articles gravées)',price:35000,img:'img8.jpg',desc:''},
+{id:9,cat:'Cadeau',name:'Kit cadeau VIP (coffre avec plusiers articles gravées)',price:30000,img:'img9.jpg',desc:''},
+{id:10,cat:'Cadeau',name:'Boite à souvenirs gravée (coffre bois)',price:15000,img:'img10.jpg',desc:''},
+{id:11,cat:'Cadeau',name:'Plaque d"honneur',price:25000,img:'img11.jpg',desc:''},
+{id:12,cat:'Cadeau',name:'Porte-Clés personnalisé (prénom, logo, message)',price:800,img:'img12.jpg',desc:''},
+{id:13,cat:'Lampe',name:'Enseigne lumineuse (acrylique et LED 30cm)',price:40000,img:'img13.jpg',desc:''},
+{id:14,cat:'Lampe',name:'Enseigne lumineuse (acrylique et LED 60cm)',price:60000,img:'img15.jpg',desc:''},
+{id:15,cat:'Lampe',name:'Lampe LED gravée sur socle acrylique (photo ou message)',price:20000,img:'img16.jpg',desc:''},
+{id:16,cat:'Lampe',name:'Lampe LED gravée sur socle acrylique (photo ou message)',price:20000,img:'img17.jpg',desc:''},
+{id:17,cat:'Lampe',name:'Lampe d"ambiance déboupée (effet d"ombres)',price:10000,img:'img18.jpg',desc:''},
+{id:18,cat:'Lampe',name:'Lampe d"ambiance déboupée (effet d"ombres)',price:10000,img:'img19.jpg',desc:''},
+{id:19,cat:'Mariage',name:'Livre d"or de mariage à couverture gravée',price:30000,img:'img20.jpg',desc:''},
+{id:20,cat:'Mariage',name:'Livre d"or de mariage à couverture gravée',price:30000,img:'img21.jpg',desc:''},
+{id:21,cat:'Mariage',name:'Cake topper (décor de gâteau) découpé',price:3500,img:'img25.jpg',desc:''},
+{id:22,cat:'Mariage',name:'Cake topper (décor de gâteau) découpé',price:3500,img:'img26.jpg',desc:''},
+{id:23,cat:'Panneau',name:'Panneau de bienvenue de mariage en bois ou acrylique',price:60000,img:'img27.jpg',desc:''},
+{id:24,cat:'Panneau',name:'Panneau de bienvenue de mariage en bois ou acrylique',price:60000,img:'img28.jpg',desc:''},
+{id:25,cat:'Panneau',name:'Plaque de porte',price:7000,img:'img29.jpg',desc:''},
+{id:26,cat:'Panneau',name:'Plaque de porte',price:7000,img:'img30.jpg',desc:''},
+{id:27,cat:'Panneau',name:'Panneau d"entrée et de direction',price:7000,img:'img31.jpg',desc:''},
+{id:28,cat:'Panneau',name:'Panneau d"entrée et de direction',price:60000,img:'img32.jpg',desc:''},
+{id:29,cat:'Panneau',name:'Panneau "Ouvert / fermé" personnalisé',price:8000,img:'img33.jpg',desc:''},
+{id:30,cat:'Panneau',name:'Panneau "Ouvert / fermé" personnalisé',price:7000,img:'img34.jpg',desc:''},
+{id:31,cat:'Trophées',name:'Trophées et recompenses (minimum 20 pieces)',price:10000,img:'img35.jpg',desc:''},
+{id:32,cat:'Trophées',name:'Trophées et recompenses (minimum 20 pieces)',price:10000,img:'img36.jpg',desc:''},
+{id:33,cat:'Trophées',name:'Médailles et plaques d"honneur (à partir de 10 pieces)',price:3000,img:'img37.jpg',desc:''},
+{id:34,cat:'Trophées',name:'Médailles et plaques d"honneur (à partir de 10 pieces)',price:3000,img:'img38.jpg',desc:''},
+{id:35,cat:'Autre',name:'lettres découpées en relief (3D) pour façades (la lettre)',price:10000,img:'img39.jpg',desc:''},
+{id:36,cat:'Autre',name:'Menu en bois ou acrylique pour restaurants et bars',price:10000,img:'img40.jpg',desc:''},
+{id:37,cat:'Autre',name:'Menu en bois ou acrylique pour restaurants et bars',price:7000,img:'img41.jpg',desc:''},
+{id:38,cat:'Autre',name:'Présentoir et support de comptoir (tarifs, QR code)',price:7000,img:'img42.jpg',desc:''},
+{id:39,cat:'Autre',name:'Présentoir et support de comptoir (tarifs, QR code)',price:5000,img:'img43.jpg',desc:''},
+{id:40,cat:'Autre',name:'Porte-cartes de visite gravé (la carte)',price:500,img:'img44.jpg',desc:''},
+{id:41,cat:'Autre',name:'Porte-cartes de visite gravé (la carte)',price:500,img:'img45.jpg',desc:''},
+{id:42,cat:'Autre',name:'Agendas ou carnets à couverture gravée',price:5000,img:'img46.jpg',desc:''},
+{id:43,cat:'Autre',name:'Agendas ou carnets à couverture gravée',price:5000,img:'img47.jpg',desc:''},
+{id:44,cat:'Autre',name:'Kit d"organisation bureau',price:10000,img:'img48.jpg',desc:''},
+{id:45,cat:'Autre',name:'Kit d"organisation bureau',price:10000,img:'img49.jpg',desc:''},
+{id:46,cat:'Autre',name:'Chevalet ou numéros de table découpés',price:5000,img:'img50.jpg',desc:''},
+{id:47,cat:'Autre',name:'Chevalet ou numéros de table découpés',price:7000,img:'img51.jpg',desc:''},
+{id:48,cat:'Autre',name:'Chevalet ou numéros de table découpés',price:7000,img:'img52.jpg',desc:''},
+{id:49,cat:'Autre',name:'Horloge murale en bois et acrylique découpée',price:25000,img:'img53.jpg',desc:''},
+{id:50,cat:'Autre',name:'Horloge murale en bois et acrylique découpée',price:20000,img:'img54.jpg',desc:''},
+{id:51,cat:'Autre',name:'Horloge murale en bois et acrylique découpée',price:22000,img:'img55.jpg',desc:''},
+{id:52,cat:'Autre',name:'Etagère murale décorative',price:35000,img:'img56.jpg',desc:''},
+{id:53,cat:'Autre',name:'Etagère murale décorative',price:40000,img:'img57.jpg',desc:''},
+{id:54,cat:'Autre',name:'Jeu de sous-verres gravée (6 pièces)',price:8000,img:'img58.jpg',desc:''},
+{id:55,cat:'Autre',name:'Jeu de sous-verres gravée (7 pièces)',price:10000,img:'img59.jpg',desc:''},
+{id:56,cat:'Autre',name:'Boîte à épices en bois (prix minimal)',price:10000,img:'img60.jpg',desc:''},
+{id:57,cat:'Autre',name:'Boîte à épices en bois (prix minimal)',price:10000,img:'img61.jpg',desc:''},
+{id:58,cat:'Autre',name:'porte-couverts ou range-ustensiles',price:8000,img:'img62.jpg',desc:''},
+{id:59,cat:'Autre',name:'porte-couverts ou range-ustensiles',price:8000,img:'img63.jpg',desc:''},
+{id:60,cat:'Autre',name:'Support de tablette ou de téléphone',price:5000,img:'img64.jpg',desc:''},
+{id:61,cat:'Autre',name:'Jouets éducatifs en bois (puzzles lettres et chiffres, animaux)',price:15000,img:'img66.jpg',desc:''},
+{id:62,cat:'Autre',name:'Jouets éducatifs en bois (puzzles lettres et chiffres, animaux)',price:10000,img:'img67.jpg',desc:''},
+{id:63,cat:'Autre',name:'Table basse effet miroir infini',price:100000,img:'img68.jpg',desc:''},
+{id:64,cat:'Autre',name:'Table basse effet miroir infini',price:100000,img:'img69.jpg',desc:''},
+];
+let cat='tout', cart=JSON.parse(localStorage.getItem('cart')||'[]'), journal=JSON.parse(localStorage.getItem('journal')||'[]');
+function fmt(n){return n.toLocaleString('fr-FR')+' FCFA'}
+function showToast(msg,err=false,elId='pageToast'){let el=document.getElementById(elId);el.textContent=msg;el.className='toast show '+(err?'err':'');setTimeout(()=>el.classList.remove('show'),4000)}
+function render(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>(cat=='tout'||p.cat==cat)&&(p.name.toLowerCase().includes(q))).map(p=>`<div class="card"><img src="${p.img}" onerror="this.src='https://picsum.photos/400/300?random=${p.id}'"><div><b>${p.name}</b><p style="font-size:13px;color:#666">${p.desc}</p><div class="price"><small>à partir de</small>${fmt(p.price)}</div><div class="delivery">🚚 Yaoundé : 24-48h - 1 000 FCFA</div><button onclick="openProduct(${p.id})">Personnaliser</button><a onclick="addToCart(${p.id})">+ Ajouter au panier</a></div></div>`).join('');document.getElementById('cartCount').innerText=cart.length}
+function setCat(c,el){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}
+function openProduct(id){let p=PRODUCTS.find(x=>x.id==id);document.getElementById('modalContent').innerHTML=`<button onclick="closeModal()" style="float:right;border:0;background:#eee;padding:6px 10px;border-radius:50%">X</button><img src="${p.img}" style="width:100%;border-radius:12px"><h2>${p.name}</h2><p>${p.desc}</p><div class="price"><small>à partir de</small>${fmt(p.price)}</div><div class="delivery">🚚 Livraison : Yaoundé 24-48h (1 000 FCFA)</div><div id="modalToast" class="toast"></div><label>Ton texte à graver (nom, date)</label><input id="customText" placeholder="Ex: Patricia & Gardenia - 03.05.2023"><label>Ta photo à graver</label><input type="file"><label>Quantité</label><input id="qty" type="number" value="1"><button class="btn btn-yellow" onclick="addToCart(${p.id},true)">Personnaliser & Voir le panier →</button><a class="btn btn-green" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/237687077441?text=Bonjour%20je%20veux%20${encodeURIComponent(p.name)}">Demander sur WhatsApp</a>`;document.getElementById('modal').classList.add('open')}
+function addToCart(id,go){let q=parseInt(document.getElementById('qty')?.value||1);let txt=document.getElementById('customText')?.value||'';let p=PRODUCTS.find(x=>x.id==id);for(let i=0;i<q;i++)cart.push({...p,custom:txt});localStorage.setItem('cart',JSON.stringify(cart));render();closeModal();if(go)openCart();else showToast('✅ Ajouté au panier : '+p.name)}
+function openCart(){let subtotal=cart.reduce((s,p)=>s+p.price,0);document.getElementById('modalContent').innerHTML=`<h2>🛒 Ton Panier</h2><div id="cartToast" class="toast"></div>${cart.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>${p.name}<br><small>${p.custom||''}</small></span><b style="color:#111">${fmt(p.price)}</b></div>`).join('')||'<p>Panier vide</p>'}<div style="background:#fffde6;padding:12px;border-radius:12px;margin:10px 0"><b>🚚 Délais & Frais de livraison - Avant validation</b><br><span style="font-size:13px">Yaoundé : 24-48h - 1 000 FCFA</div><div>Sous-total : <b style="color:#111">${fmt(subtotal)}</b></div><input id="clientName" placeholder="Ton nom complet *"><input id="clientPhone" placeholder="Ton numéro WhatsApp *"><h3>📍 Lieu de livraison *</h3><select id="clientCity" onchange="updateDelivery(${subtotal})"><option value="Yaoundé">Yaoundé - 24-48h - 1 000 FCFA</option></select><input id="clientQuartier" placeholder="Quartier + repère : Ex: Mvog-Mbi, Carrefour Nlongkak..."><textarea id="clientNote" placeholder="Précision livraison : Ex: à côté de la pharmacie..."></textarea><div id="deliveryRecap" class="recap">🚚 Livraison Yaoundé : 24-48h - 1 000 FCFA<br><b>Total à payer à la livraison : ${fmt(subtotal+1000)}</b> (Produit ${fmt(subtotal)} + Livraison 1 000 FCFA)</div><div id="orderRecap"></div><button class="btn btn-yellow" onclick="checkout(${subtotal})">✅ Valider ma commande</button><p style="font-size:12px;text-align:center;color:#666">En cliquant, ta commande sera envoyée sur WhatsApp au +237 687 07 74 41</p><button class="btn" onclick="closeModal()">Continuer mes achats</button>`;document.getElementById('modal').classList.add('open')}
+function updateDelivery(subtotal){let city=document.getElementById('clientCity').value;let d=DELIVERY[city];document.getElementById('deliveryRecap').innerHTML=`🚚 Livraison ${city} : ${d.delay} - ${fmt(d.fee)}<br><b>Total à payer à la livraison : ${fmt(subtotal+d.fee)}</b> (Produit ${fmt(subtotal)} + Livraison ${fmt(d.fee)})`}
+function checkout(subtotal){let name=document.getElementById('clientName').value.trim();let phone=document.getElementById('clientPhone').value.trim();let city=document.getElementById('clientCity').value;let quartier=document.getElementById('clientQuartier').value.trim();let note=document.getElementById('clientNote').value.trim();let toast=document.getElementById('cartToast');if(!name||!phone||!quartier){toast.textContent='⚠️ Stp mets ton nom, ton numéro et ton lieu de livraison (quartier) pour continuer.';toast.className='toast show err';return}let d=DELIVERY[city];let total=subtotal+d.fee;let lieu=city+' - '+quartier+(note?' ('+note+')':'');let label='Commande : '+cart.map(c=>c.name+' ['+(c.custom||'sans texte')+']').join(', ')+' | Client: '+name+' ('+phone+') | LIVRAISON: '+lieu+' | Délai: '+d.delay+' | Livraison: '+fmt(d.fee)+' | Total: '+fmt(total);let tr={date:new Date().toLocaleString('fr-FR'),type:'COMMANDE',label:label,amount:total,pay:'Validation WhatsApp',status:'⏳ À VALIDER'};journal.unshift(tr);localStorage.setItem('journal',JSON.stringify(journal));document.getElementById('orderRecap').innerHTML=`<div class="recap"><b>✅ Récapitulatif de ta commande</b><br>👤 ${name} - ${phone}<br>📍 ${lieu}<br>🚚 ${city} : ${d.delay} - ${fmt(d.fee)}<br>🛒 ${cart.map(c=>c.name).join(', ')}<br><b>Total : ${fmt(total)}</b><br><span style="color:#0a7a2f">Commande enregistrée ! Clique sur ENVOYER dans WhatsApp pour la confirmer.</span></div>`;cart=[];localStorage.setItem('cart','[]');render();let msg=`NOUVELLE COMMANDE GRAVURE PRO%0A%0AClient: ${encodeURIComponent(name)}%0ATel: ${encodeURIComponent(phone)}%0ALieu livraison: ${encodeURIComponent(lieu)}%0ADelai: ${encodeURIComponent(d.delay)} - Frais: ${encodeURIComponent(fmt(d.fee))}%0AProduits: ${encodeURIComponent(tr.label)}%0ATotal: ${encodeURIComponent(fmt(total))}`;setTimeout(()=>window.open(`https://wa.me/237687077441?text=${msg}`,'_blank'),800)}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openAdminLogin(){let c=prompt('Code Admin :');if(c=='30092006'){document.getElementById('shop').style.display='none';document.getElementById('admin').style.display='block';renderAdmin()}else if(c!=null)showToast('Code incorrect',true)}
+function showShop(){document.getElementById('admin').style.display='none';document.getElementById('shop').style.display='block'}
+function addManual(){let t=document.getElementById('mType').value,l=document.getElementById('mLabel').value,a=parseInt(document.getElementById('mAmount').value);if(!l||!a){showToast('Remplis le libellé et le montant',true,'adminToast');return}journal.unshift({date:new Date().toLocaleString('fr-FR'),type:t,label:l,amount:a,pay:'Manuel',status:t=='ENTREE'?'Reçu':'Payé'});localStorage.setItem('journal',JSON.stringify(journal));renderAdmin();showToast('✅ Enregistré dans le journal',false,'adminToast')}
+function renderAdmin(){let inn=journal.filter(j=>j.type=='ENTREE'||j.type=='COMMANDE').reduce((s,j)=>s+j.amount,0);let out=journal.filter(j=>j.type=='SORTIE').reduce((s,j)=>s+j.amount,0);document.getElementById('kpiIn').innerText=fmt(inn);document.getElementById('kpiOut').innerText=fmt(out);document.getElementById('kpiProfit').innerText=fmt(inn-out);document.getElementById('kpiCmd').innerText=journal.length;document.getElementById('journal').innerHTML=journal.map((j,i)=>`<tr><td>${j.date}</td><td>${j.type}</td><td>${j.label}</td><td>${fmt(j.amount)}</td><td>${j.status}</td><td><button onclick="changeStatus(${i})">Valider / Changer</button> <button onclick="delJ(${i})">X</button></td></tr>`).join('');document.getElementById('orders').innerHTML=journal.length?journal.map(j=>`<div style="background:#fff;padding:10px;border-radius:10px;margin:6px 0">${j.label} - <b>${fmt(j.amount)}</b> - ${j.status}</div>`).join(''):'Aucune commande'}
+function changeStatus(i){let s=prompt('Nouveau statut : À VALIDER / Validée / En cours / Livrée / Annulée',journal[i].status);if(s){journal[i].status=s;localStorage.setItem('journal',JSON.stringify(journal));renderAdmin()}}
+function delJ(i){if(confirm('Supprimer cette ligne ?')){journal.splice(i,1);localStorage.setItem('journal',JSON.stringify(journal));renderAdmin()}}
+render();
+</script></body></html>
